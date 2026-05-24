@@ -4,7 +4,7 @@ This repository contains a simple Machine Learning model deployment project usin
 
 ---
 
-## 📌 Project Overview
+##  Project Overview
 The goal of this project is to understand the end-to-end workflow of a simple Data Science deployment:
 1. **Synthetic Dataset Creation**: Generating customized, deterministic academic and lifestyle student profiles with logical targets.
 2. **Model Training & Evaluation**: Fitting a standard-scaled random forest model using `scikit-learn` and exporting the pipeline as a reusable `model.pkl` binary.
@@ -13,7 +13,7 @@ The goal of this project is to understand the end-to-end workflow of a simple Da
 
 ---
 
-## 📊 Dataset & Features
+##  Dataset & Features
 The synthetic dataset (`data.csv`) is generated deterministically with **100 student records** containing academic performance metrics, sleep patterns, and attendance history.
 
 ### Feature Descriptions
@@ -31,7 +31,7 @@ The synthetic dataset (`data.csv`) is generated deterministically with **100 stu
 
 ---
 
-## 🤖 Machine Learning Model
+##  Machine Learning Model
 We use a **Scikit-Learn Machine Learning Pipeline** consisting of:
 1. **`StandardScaler`**: Normalizes all numerical features to have a mean of `0` and a standard deviation of `1`. This improves gradient and convergence stability.
 2. **`RandomForestClassifier`**: An ensemble classifier (50 estimators, max depth of 5) that fits multiple decision trees on bootstrap samples to make accurate, robust classifications and provide a probability estimate.
@@ -40,7 +40,7 @@ The trained pipeline is serialized into **`model.pkl`** using Python's standard 
 
 ---
 
-## 🚀 Setup & Execution Instructions
+##  Setup & Execution Instructions
 
 This project is built using its own isolated Python Virtual Environment (`venv`).
 
@@ -73,16 +73,15 @@ python train_model.py
 ### 3. Run the FastAPI Application
 Start the Uvicorn web server hosting the FastAPI application:
 ```bash
-uvicorn main:app --reload
-```
-Once started, the API will be active on **`http://127.0.0.1:8000`**.
+venv\Scripts\uvicorn main:app --reload --port 8008```
+Once started, the API will be active on **`http://127.0.0.1:8008`**.
 
 ---
 
 ### 4. Test the Prediction Endpoint
 FastAPI provides an automatic, interactive API playground.
 
-1. Open your browser and navigate to: **[http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs)**
+1. Open your browser and navigate to: **[http://127.0.0.1:8000/docs](http://127.0.0.1:8008/docs)**
 2. Locate the `POST /predict` endpoint block.
 3. Click the **"Try it out"** button.
 4. Input test parameters. Example JSON request:
@@ -105,7 +104,7 @@ FastAPI provides an automatic, interactive API playground.
 
 ---
 
-## 📂 Project Structure
+##  Project Structure
 ```text
 deployment_assignment/
 │
